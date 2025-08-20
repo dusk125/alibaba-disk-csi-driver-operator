@@ -34,6 +34,7 @@ spec:
         - name: csi-driver
           securityContext:
             privileged: true
+            readOnlyRootFilesystem: true
           image: ${DRIVER_IMAGE}
           imagePullPolicy: IfNotPresent
           args:
@@ -88,6 +89,7 @@ spec:
         - name: csi-node-driver-registrar
           securityContext:
             privileged: true
+            readOnlyRootFilesystem: true
           image: ${NODE_DRIVER_REGISTRAR_IMAGE}
           imagePullPolicy: IfNotPresent
           args:
@@ -113,6 +115,8 @@ spec:
               memory: 50Mi
               cpu: 10m
         - name: csi-liveness-probe
+          securityContext:
+            readOnlyRootFilesystem: true
           image: ${LIVENESS_PROBE_IMAGE}
           imagePullPolicy: IfNotPresent
           args:
